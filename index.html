@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>skip — 插畫師個人作品集</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f7;
+      --surface-hover: #efefef;
+      --text: #111111;
+      --text-muted: #666666;
+      --text-subtle: #888888;
+      --accent: #111111;
+      --radius: 8px;
+      --radius-lg: 12px;
+      --max-width: 1120px;
+      --nav-height: 72px;
+      --transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      letter-spacing: 0.02em;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* 1. 頂部導覽列 */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .nav-inner {
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color var(--transition);
+      padding: 6px 0;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+    }
+
+    .menu-toggle:hover {
+      background: var(--surface);
+    }
+
+    .mobile-nav {
+      display: none;
+      padding: 8px 28px 24px;
+      background: var(--bg);
+    }
+
+    .mobile-nav.is-open {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mobile-nav a {
+      padding: 10px 0;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .mobile-nav a:hover {
+      color: var(--text);
+    }
+
+    /* 2. 首屏自我介紹 */
+    .hero {
+      padding: 72px 0 88px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 64px;
+    }
+
+    .hero-label {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.14em;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.6rem, 5.2vw, 4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0.04em;
+      margin-bottom: 20px;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.15rem, 2vw, 1.4rem);
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .hero-desc {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 460px;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      opacity: 0.88;
+    }
+
+    .btn-text {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 10px 4px;
+      transition: color var(--transition);
+    }
+
+    .btn-text:hover {
+      color: var(--text);
+    }
+
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .hero-frame {
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 4 / 5;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform var(--transition);
+    }
+
+    .hero-frame:hover {
+      transform: translateY(-4px);
+    }
+
+    .hero-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .hero-caption {
+      width: 100%;
+      max-width: 420px;
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-subtle);
+    }
+
+    /* 通用區塊 */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-subtle);
+      margin-top: 6px;
+    }
+
+    /* 分類篩選 */
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      background: transparent;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .filter-btn:hover {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .filter-btn.is-active {
+      background: var(--text);
+      color: #ffffff;
+    }
+
+    /* 3. 精選作品區：3 欄卡片 */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px 24px;
+    }
+
+    .work-card {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition);
+    }
+
+    .work-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .work-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .work-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .work-card:hover .work-thumb img {
+      transform: scale(1.03);
+    }
+
+    .work-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .work-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .work-tag {
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+      white-space: nowrap;
+    }
+
+    .work-brief {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 64px 20px;
+      color: var(--text-subtle);
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+    }
+
+    /* 關於我區塊（參考附圖四欄重點＋獎狀列） */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 32px;
+      margin-bottom: 56px;
+    }
+
+    .about-col h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .about-col p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    .awards-heading {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .awards-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .award-item {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 3 / 4;
+      transition: transform var(--transition);
+    }
+
+    .award-item:hover {
+      transform: translateY(-3px);
+    }
+
+    .award-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* 聯絡與頁尾 */
+    .contact-box {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 56px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .contact-box h2 {
+      font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .contact-box p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .contact-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: var(--text);
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: background var(--transition);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+    }
+
+    .site-footer {
+      padding: 40px 0 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--text-subtle);
+    }
+
+    /* 燈箱 Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(17, 17, 17, 0.86);
+      backdrop-filter: blur(6px);
+      padding: 24px;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .lightbox-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      max-height: 90vh;
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+    }
+
+    .lightbox-media {
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 320px;
+      max-height: 85vh;
+      padding: 24px;
+    }
+
+    .lightbox-media img {
+      max-width: 100%;
+      max-height: 78vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+
+    .lightbox-info {
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      color: var(--text);
+      transition: background var(--transition);
+      z-index: 2;
+    }
+
+    .lightbox-close:hover {
+      background: var(--surface-hover);
+    }
+
+    .lightbox-category {
+      font-size: 0.82rem;
+      color: var(--text-subtle);
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .lightbox-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .lightbox-medium {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .lightbox-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .lightbox-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 32px;
+      padding-top: 16px;
+    }
+
+    .lightbox-nav button {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 0.88rem;
+      transition: background var(--transition);
+    }
+
+    .lightbox-nav button:hover {
+      background: var(--surface-hover);
+    }
+
+    .lightbox-count {
+      font-size: 0.82rem;
+      color: var(--text-subtle);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 120;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* RWD */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .hero-visual {
+        align-items: flex-start;
+      }
+
+      .works-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .about-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .lightbox-dialog {
+        grid-template-columns: 1fr;
+        max-height: 92vh;
+        overflow-y: auto;
+      }
+
+      .lightbox-media {
+        max-height: 55vh;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .hero {
+        padding: 40px 0 56px;
+      }
+
+      section {
+        padding: 56px 0;
+      }
+
+      .works-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .awards-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .contact-box {
+        padding: 36px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. 頂部導覽列 -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>skip</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主導覽">
+        <a href="#works">作品</a>
+        <a href="#about">關於我</a>
+        <a href="#contact">聯絡</a>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="開啟選單"
+        aria-expanded="false"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#works">作品</a>
+      <a href="#about">關於我</a>
+      <a href="#contact">聯絡</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 2. 首屏自我介紹 -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-label">插畫師 · ILLUSTRATOR</span>
+          <h1 class="hero-title">skip</h1>
+          <p class="hero-tagline">擅長各種畫風、仿圖</p>
+          <p class="hero-desc">
+            自由探索日系電繪、厚塗光影、手繪仿圖與角色設定，在每一次筆觸與色彩之間，為故事與視覺找到最適合的表現方式。
+          </p>
+          <div class="hero-actions">
+            <a href="#works" class="btn-primary">瀏覽作品</a>
+            <a href="#about" class="btn-text">認識更多 →</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame" id="heroPreview" role="button" tabindex="0" aria-label="檢視代表作品">
+            <img src="作業/2026-12-09_105830.png" alt="skip 插畫代表作品" />
+          </div>
+          <div class="hero-caption">
+            <span>代表作品預覽</span>
+            <span>點擊查看大圖</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 精選作品區 -->
+    <section id="works">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">精選作品</h2>
+            <p class="section-subtitle">涵蓋個人插畫、手繪仿圖與專題視覺（點擊任一作品可開啟燈箱查看大圖與說明）</p>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="作品分類篩選">
+            <button type="button" class="filter-btn is-active" data-filter="all">全部</button>
+            <button type="button" class="filter-btn" data-filter="個人插畫">個人插畫</button>
+            <button type="button" class="filter-btn" data-filter="專題 TANGIA">專題 TANGIA</button>
+            <button type="button" class="filter-btn" data-filter="平面與手繪">平面與手繪</button>
+          </div>
+        </div>
+
+        <div class="works-grid" id="worksGrid"></div>
+      </div>
+    </section>
+
+    <!-- 關於我（對應導覽列「關於我」與附圖四欄簡介＋獎狀） -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">關於我</h2>
+            <p class="section-subtitle">創作脈絡與經歷整理</p>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-col">
+            <h3>創作定位</h3>
+            <p>專注於插畫創作，擅長各種畫風切換與高還原度仿圖，能依據企劃氛圍調整線條與上色技法。</p>
+          </div>
+          <div class="about-col">
+            <h3>擅長媒材</h3>
+            <p>熟悉 Adobe Fresco 等數位繪圖工具，同時保有水彩、粉彩與色鉛筆手繪基礎，兼顧細膩光影與質感。</p>
+          </div>
+          <div class="about-col">
+            <h3>專題經歷</h3>
+            <p>參與專題《TANGIA》製作，擔任角色設計、場景背景與展覽視覺繪製，並完成周邊商品與展出規劃。</p>
+          </div>
+          <div class="about-col">
+            <h3>競賽肯定</h3>
+            <p>作品曾參與新北市全國精品金工競賽手繪／3D 繪圖組、專題實作競賽與校內美展並獲得獎項與入選。</p>
+          </div>
+        </div>
+
+        <p class="awards-heading">獎狀與參賽紀錄（點擊可放大檢視）</p>
+        <div class="awards-row" id="awardsRow"></div>
+      </div>
+    </section>
+
+    <!-- 聯絡區（對應導覽列「聯絡」） -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <h2>合作邀約與聯絡</h2>
+            <p>歡迎插畫委託、仿圖繪製、角色設計或視覺企劃合作聯繫。</p>
+          </div>
+          <div class="contact-actions">
+            <a href="mailto:skip.art@example.com" class="btn-primary">寄送電子郵件</a>
+            <button type="button" class="btn-secondary" id="copyEmailBtn">複製信箱</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="container site-footer">
+    <span>© <span id="yearNow"></span> skip. 插畫師作品集</span>
+    <a href="#top">回到頂部 ↑</a>
+  </footer>
+
+  <!-- 燈箱 Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="關閉燈箱">×</button>
+      <div class="lightbox-media">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+      <div class="lightbox-info">
+        <div>
+          <p class="lightbox-category" id="lightboxCategory"></p>
+          <h3 class="lightbox-title" id="lightboxTitle"></h3>
+          <p class="lightbox-medium" id="lightboxMedium"></p>
+          <p class="lightbox-desc" id="lightboxDesc"></p>
+        </div>
+        <div class="lightbox-nav">
+          <button type="button" id="lightboxPrev">← 上一張</button>
+          <span class="lightbox-count" id="lightboxCount"></span>
+          <button type="button" id="lightboxNext">下一張 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /**
+     * 作品資料設定：
+     * 預設直接讀取目前資料夾內的「作業/」、「專題/」圖片；
+     * 若未來將圖片放入「images/」資料夾，也可直接修改 src 路徑（例如 "images/01.png"），
+     * 或於本地伺服器環境配合 images/manifest.json 自動載入。
+     */
+    const WORKS = [
+      {
+        src: "作業/2026-12-09_105830.png",
+        title: "色彩漫遊（手繪綜合媒材）",
+        category: "個人插畫",
+        medium: "手繪彩繪 / 原創插畫",
+        desc: "以強烈對比色塊與拼貼意象襯托少女角色，融合透明感水彩暈染與趣味怪誕背景元素。"
+      },
+      {
+        src: "作業/2026-12-09_105944.png",
+        title: "Sweet Home 海報仿圖",
+        category: "個人插畫",
+        medium: "手繪仿圖 / 粉彩與色鉛筆",
+        desc: "臨摹 Netflix 影集《Sweet Home》主視覺海報，著重戲劇化紅綠光影層次、人物神韻與字體質感還原。"
+      },
+      {
+        src: "作業/2026-12-09_110055.png",
+        title: "緋櫻",
+        category: "個人插畫",
+        medium: "2024 / Adobe Fresco",
+        desc: "以櫻花飛舞氛圍為主題的角色半身像，透過柔和光暈與細緻髮絲筆觸呈現帶點憂鬱的神情。"
+      },
+      {
+        src: "作業/2026-12-09_110111.png",
+        title: "緋染天空",
+        category: "個人插畫",
+        medium: "2024 / Adobe Fresco",
+        desc: "重新調整構圖與動態後於三天內高效完稿的作品，著重光球折射與柔順層次感。"
+      },
+      {
+        src: "作業/2026-12-09_110122.png",
+        title: "鈴蘭",
+        category: "個人插畫",
+        medium: "2024 / Adobe Fresco",
+        desc: "結合古典帽飾、玫瑰與鈴蘭意象的原創角色設計，呈現華麗與靜謐並存的歐風視覺。"
+      },
+      {
+        src: "作業/2026-12-09_110144.png",
+        title: "尋星漫遊",
+        category: "個人插畫",
+        medium: "2024 / Adobe Fresco",
+        desc: "大膽採用前縮透視與俯衝動態構圖，強化角色伸手向前的空間張力。"
+      },
+      {
+        src: "作業/2026-12-09_110131.png",
+        title: "天使",
+        category: "個人插畫",
+        medium: "2023 / Adobe Fresco",
+        desc: "以羽毛質感、金色髮絲與逆光陰影為重點的角色插畫練習。"
+      },
+      {
+        src: "作業/2026-12-09_110155.png",
+        title: "人魚姬",
+        category: "個人插畫",
+        medium: "2023 / Adobe Fresco",
+        desc: "著重海面泡沫光感、髮絲流動感與眼眸細節的幻想題材作品。"
+      },
+      {
+        src: "作業/2026-12-09_110207.png",
+        title: "舞",
+        category: "個人插畫",
+        medium: "2023 / Adobe Fresco",
+        desc: "首次挑戰厚塗技法的限時作品，探索服裝皺摺光影與仰視舞動姿態。"
+      },
+      {
+        src: "作業/2026-12-09_110218.png",
+        title: "雀",
+        category: "個人插畫",
+        medium: "2023 / Adobe Fresco",
+        desc: "初次使用平板電繪完成的古風角色作品，為數位創作流程的起點。"
+      },
+      {
+        src: "專題/2026-12-09_104758.png",
+        title: "TANGIA 主視覺海報",
+        category: "專題 TANGIA",
+        medium: "畢業專題 / 主視覺設計",
+        desc: "探討「狩獵與生命保育該如何取得平衡」的專題主視覺，結合立體浮島與幾何圖騰標準字。"
+      },
+      {
+        src: "專題/2026-12-09_104913.png",
+        title: "TANGIA 主人公 — 夏伊宣",
+        category: "專題 TANGIA",
+        medium: "畢業專題 / 角色設定",
+        desc: "專題主角設定圖與 Q 版三視圖，完整呈現服裝細節、配件與角色性格定位。"
+      },
+      {
+        src: "專題/2026-12-09_105331.png",
+        title: "TANGIA — 林間相遇",
+        category: "專題 TANGIA",
+        medium: "畢業專題 / 劇情插畫",
+        desc: "描繪主角於山林溪谷中與少女初次對峙相遇的關鍵劇情場景。"
+      },
+      {
+        src: "專題/2026-12-09_105344.png",
+        title: "TANGIA — 篝火微光",
+        category: "專題 TANGIA",
+        medium: "畢業專題 / 劇情插畫",
+        desc: "以暖色火光對比夜色森林，表現角色間逐漸建立信任的情感張力。"
+      },
+      {
+        src: "專題/2026-12-09_105525.png",
+        title: "TANGIA — 溪流場景",
+        category: "專題 TANGIA",
+        medium: "畢業專題 / 背景繪製",
+        desc: "專題場景概念圖，呈現山林溪石與水面光影倒映的自然氛圍。"
+      },
+      {
+        src: "作業/2026-12-09_105712.png",
+        title: "莊周夢蝶",
+        category: "平面與手繪",
+        medium: "手繪字體 / 插畫設計",
+        desc: "將「莊周夢蝶」四字筆畫融入人物、夢境與蝴蝶意象的創意文字設計。"
+      },
+      {
+        src: "作業/2026-12-09_105746.png",
+        title: "藝夏 Gie Sha 品牌規劃",
+        category: "平面與手繪",
+        medium: "平面設計 / CIS 系統",
+        desc: "結合咖啡杯與兔子意象的識別系統、標準字設計與店面形象建築提案。"
+      },
+      {
+        src: "作業/2026-12-09_105804.png",
+        title: "幾何色彩構成",
+        category: "平面與手繪",
+        medium: "手繪構成 / 色彩練習",
+        desc: "運用高彩度漸層與黑白幾何對比，展現秩序與錯視感的手繪構成作品。"
+      }
+    ];
+
+    const AWARDS = [
+      {
+        src: "獎狀/2026-12-09_103612.png",
+        title: "全國精品金工競賽 — 第一名",
+        category: "獎狀紀錄",
+        medium: "新北市政府教育局 / 手繪・3D繪圖組",
+        desc: "2019 新北市全國精品金工競賽【手繪／3D繪圖組】國中組第 1 名。"
+      },
+      {
+        src: "獎狀/2026-12-09_103632.png",
+        title: "全國精品金工競賽 — 入選",
+        category: "獎狀紀錄",
+        medium: "新北市政府教育局 / 手繪・3D繪圖組",
+        desc: "2020 新北市全國精品金工競賽【手繪／3D繪圖組】國中組入選。"
+      },
+      {
+        src: "獎狀/2026-12-09_103642.png",
+        title: "專題實作 Power 競賽 — 設計群",
+        category: "獎狀紀錄",
+        medium: "新北市政府教育局 / 專題組",
+        desc: "111 學年度專題實作 Power 競賽－設計群專題組參賽證明。"
+      },
+      {
+        src: "獎狀/2026-12-09_103734.png",
+        title: "師生美展 — 基本設計組入選",
+        category: "獎狀紀錄",
+        medium: "校內美展競賽",
+        desc: "110 學年度師生美展基本設計組入選獎狀。"
+      },
+      {
+        src: "獎狀/2026-12-09_103826.png",
+        title: "學期成績優良獎狀",
+        category: "獎狀紀錄",
+        medium: "111 學年度第 2 學期",
+        desc: "111 學年度第 2 學期期末考成績優良第 3 名獎狀。"
+      }
+    ];
+
+    const EMAIL_ADDRESS = "skip.art@example.com";
+
+    const worksGrid = document.getElementById("worksGrid");
+    const awardsRow = document.getElementById("awardsRow");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCategory = document.getElementById("lightboxCategory");
+    const lightboxTitle = document.getElementById("lightboxTitle");
+    const lightboxMedium = document.getElementById("lightboxMedium");
+    const lightboxDesc = document.getElementById("lightboxDesc");
+    const lightboxCount = document.getElementById("lightboxCount");
+    const lightboxClose = document.getElementById("lightboxClose");
+    const lightboxPrev = document.getElementById("lightboxPrev");
+    const lightboxNext = document.getElementById("lightboxNext");
+
+    let activeFilter = "all";
+    let currentLightboxList = [];
+    let currentLightboxIndex = 0;
+
+    function getFilteredWorks() {
+      if (activeFilter === "all") return WORKS;
+      return WORKS.filter((item) => item.category === activeFilter);
+    }
+
+    function renderWorks() {
+      const items = getFilteredWorks();
+      if (!items.length) {
+        worksGrid.innerHTML = '<div class="empty-state">此分類目前尚無作品，請切換其他分類或於 images/ 加入作品。</div>';
+        return;
+      }
+
+      worksGrid.innerHTML = items
+        .map(
+          (work, idx) => `
+            <button type="button" class="work-card" data-work-index="${idx}" aria-label="檢視作品：${work.title}">
+              <div class="work-thumb">
+                <img src="${work.src}" alt="${work.title}" loading="lazy" />
+              </div>
+              <div class="work-meta">
+                <span class="work-title">${work.title}</span>
+                <span class="work-tag">${work.category}</span>
+              </div>
+              <p class="work-brief">${work.desc}</p>
+            </button>
+          `
+        )
+        .join("");
+
+      worksGrid.querySelectorAll(".work-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const idx = Number(card.dataset.workIndex);
+          openLightbox(items, idx);
+        });
+      });
+    }
+
+    function renderAwards() {
+      awardsRow.innerHTML = AWARDS.map(
+        (award, idx) => `
+          <button type="button" class="award-item" data-award-index="${idx}" aria-label="檢視${award.title}">
+            <img src="${award.src}" alt="${award.title}" loading="lazy" />
+          </button>
+        `
+      ).join("");
+
+      awardsRow.querySelectorAll(".award-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openLightbox(AWARDS, Number(btn.dataset.awardIndex));
+        });
+      });
+    }
+
+    function updateLightboxContent() {
+      const item = currentLightboxList[currentLightboxIndex];
+      if (!item) return;
+      lightboxImg.src = item.src;
+      lightboxImg.alt = item.title;
+      lightboxCategory.textContent = item.category;
+      lightboxTitle.textContent = item.title;
+      lightboxMedium.textContent = item.medium || "";
+      lightboxDesc.textContent = item.desc || "";
+      lightboxCount.textContent = `${currentLightboxIndex + 1} / ${currentLightboxList.length}`;
+    }
+
+    function openLightbox(list, index) {
+      currentLightboxList = list;
+      currentLightboxIndex = index;
+      updateLightboxContent();
+      lightbox.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("is-open");
+      document.body.style.overflow = "";
+    }
+
+    function showPrev() {
+      if (!currentLightboxList.length) return;
+      currentLightboxIndex = (currentLightboxIndex - 1 + currentLightboxList.length) % currentLightboxList.length;
+      updateLightboxContent();
+    }
+
+    function showNext() {
+      if (!currentLightboxList.length) return;
+      currentLightboxIndex = (currentLightboxIndex + 1) % currentLightboxList.length;
+      updateLightboxContent();
+    }
+
+    // 分類按鈕
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        activeFilter = btn.dataset.filter;
+        renderWorks();
+      });
+    });
+
+    // 首屏代表作預覽點擊開啟燈箱
+    const heroPreview = document.getElementById("heroPreview");
+    heroPreview.addEventListener("click", () => openLightbox(WORKS, 0));
+    heroPreview.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openLightbox(WORKS, 0);
+      }
+    });
+
+    // 燈箱事件
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightboxPrev.addEventListener("click", showPrev);
+    lightboxNext.addEventListener("click", showNext);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("is-open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") showPrev();
+      if (e.key === "ArrowRight") showNext();
+    });
+
+    // 手機選單
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileNav = document.getElementById("mobileNav");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mobileNav.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    mobileNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileNav.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // 複製信箱提示
+    const copyEmailBtn = document.getElementById("copyEmailBtn");
+    const toast = document.getElementById("toast");
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("is-visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2200);
+    }
+
+    copyEmailBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(EMAIL_ADDRESS);
+        showToast(`已複製信箱：${EMAIL_ADDRESS}`);
+      } catch {
+        showToast(`聯絡信箱：${EMAIL_ADDRESS}`);
+      }
+    });
+
+    // 若透過本地伺服器執行且存在 images/manifest.json 或目錄列表，自動補入 images/ 內的新圖片
+    async function tryLoadImagesFolder() {
+      if (location.protocol === "file:") return;
+      try {
+        const res = await fetch("images/manifest.json");
+        if (res.ok) {
+          const extra = await res.json();
+          if (Array.isArray(extra)) {
+            extra.forEach((item) => {
+              const src = typeof item === "string" ? `images/${item}` : item.src;
+              if (!WORKS.some((w) => w.src === src)) {
+                WORKS.push({
+                  src,
+                  title: item.title || src.split("/").pop().replace(/\.[^.]+$/, ""),
+                  category: item.category || "個人插畫",
+                  medium: item.medium || "images/",
+                  desc: item.desc || "來自 images/ 資料夾的作品。"
+                });
+              }
+            });
+            renderWorks();
+          }
+        }
+      } catch {
+        // 忽略無 manifest.json 的情況
+      }
+    }
+
+    document.getElementById("yearNow").textContent = new Date().getFullYear();
+    renderWorks();
+    renderAwards();
+    tryLoadImagesFolder();
+  </script>
+</body>
+</html>
